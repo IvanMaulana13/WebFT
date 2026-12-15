@@ -246,6 +246,7 @@ export const programStudi = mysqlTable("program_studi", {
   id: int("id").primaryKey().autoincrement(),
   nama: varchar("nama", { length: 255 }).notNull(),
   kode: varchar("kode", { length: 20 }).notNull().unique(),
+  logoUrl: varchar("logo_url", { length: 500 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });
@@ -316,8 +317,8 @@ export type NewJadwalKuliah = typeof jadwalKuliah.$inferInsert;
 // ─────────────────────────────────────────────
 export const akreditasi = mysqlTable("akreditasi", {
   id: int("id").primaryKey().autoincrement(),
+  /** NULL berarti akreditasi tingkat Universitas; jika terisi berarti tingkat Program Studi */
   prodiId: int("prodi_id")
-    .notNull()
     .references(() => programStudi.id, { onDelete: "restrict" }),
   /** Peringkat fleksibel (text) agar tidak perlu ubah enum saat BAN-PT ubah istilah */
   peringkat: varchar("peringkat", { length: 100 }).notNull(),
@@ -429,3 +430,278 @@ export const jadwalKonseling = mysqlTable("jadwal_konseling", {
 
 export type JadwalKonseling = typeof jadwalKonseling.$inferSelect;
 export type NewJadwalKonseling = typeof jadwalKonseling.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 23. pmb_info
+// Single-record: selalu UPDATE baris yang sama (id = 1).
+// Seed awal: 1 baris dengan link_pendaftaran = "https://daftar.uwks.ac.id".
+// ─────────────────────────────────────────────
+export const pmbInfo = mysqlTable("pmb_info", {
+  id: int("id").primaryKey().autoincrement(),
+  linkPendaftaran: text("link_pendaftaran").notNull(),
+  updatedBy: int("updated_by").references(() => users.id, {
+    onDelete: "set null",
+  }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PmbInfo = typeof pmbInfo.$inferSelect;
+export type NewPmbInfo = typeof pmbInfo.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 24. pmb_brosur
+// CRUD brosur PMB (bisa spesifik prodi atau umum jika prodi_id NULL).
+// Soft delete dengan deleted_at.
+// ─────────────────────────────────────────────
+export const pmbBrosur = mysqlTable("pmb_brosur", {
+  id: int("id").primaryKey().autoincrement(),
+  judul: text("judul").notNull(),
+  prodiId: int("prodi_id").references(() => programStudi.id, {
+    onDelete: "set null",
+  }),
+  fileUrl: text("file_url").notNull(),
+  orderIndex: int("order_index").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type PmbBrosur = typeof pmbBrosur.$inferSelect;
+export type NewPmbBrosur = typeof pmbBrosur.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 25. fasilitas
+// CRUD fasilitas ruangan beserta foto dan order_index.
+// Soft delete dengan deleted_at.
+// ─────────────────────────────────────────────
+export const fasilitas = mysqlTable("fasilitas", {
+  id: int("id").primaryKey().autoincrement(),
+  namaRuangan: text("nama_ruangan").notNull(),
+  fotoUrl: text("foto_url").notNull(),
+  orderIndex: int("order_index").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type Fasilitas = typeof fasilitas.$inferSelect;
+export type NewFasilitas = typeof fasilitas.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 26. pengabdian_media
+// Dokumentasi foto/video kegiatan Pengabdian kepada Masyarakat.
+// Soft delete dengan deleted_at.
+// ─────────────────────────────────────────────
+export const pengabdianMedia = mysqlTable("pengabdian_media", {
+  id: int("id").primaryKey().autoincrement(),
+  mediaType: mysqlEnum("media_type", ["foto", "video"]).notNull(),
+  fileUrl: text("file_url"),
+  videoLink: text("video_link"),
+  caption: text("caption").notNull(),
+  tanggalKegiatan: date("tanggal_kegiatan"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type PengabdianMedia = typeof pengabdianMedia.$inferSelect;
+export type NewPengabdianMedia = typeof pengabdianMedia.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 27. jurnal_seminar
+// Pengelola Jurnal dan Seminar Ilmiah.
+// Soft delete dengan deleted_at.
+// ─────────────────────────────────────────────
+export const jurnalSeminar = mysqlTable("jurnal_seminar", {
+  id: int("id").primaryKey().autoincrement(),
+  jenis: mysqlEnum("jenis", [
+    "axial",
+    "melek_it",
+    "peniti_bangsa",
+    "seminar",
+  ]).notNull(),
+  nama: text("nama").notNull(),
+  tanggalSubmit: date("tanggal_submit").notNull(),
+  penanggungJawab: text("penanggung_jawab"),
+  linkUrl: text("link_url"),
+  deskripsi: text("deskripsi"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type JurnalSeminar = typeof jurnalSeminar.$inferSelect;
+export type NewJurnalSeminar = typeof jurnalSeminar.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 28. penjaminan_mutu_dokumen
+// 6 dokumen standar penjaminan mutu (1 baris per slug, update in-place).
+// ─────────────────────────────────────────────
+export const penjaminanMutuDokumen = mysqlTable("penjaminan_mutu_dokumen", {
+  id: int("id").primaryKey().autoincrement(),
+  slug: mysqlEnum("slug", [
+    "evaluasi-pembelajaran",
+    "spmi",
+    "audit-mutu",
+    "rtl",
+    "rtm",
+    "kepuasan-layanan",
+  ])
+    .notNull()
+    .unique(),
+  narasi: text("narasi").notNull(),
+  fileUrl: text("file_url"),
+  keteranganBerkas: text("keterangan_berkas"),
+  updatedBy: int("updated_by").references(() => users.id, {
+    onDelete: "set null",
+  }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PenjaminanMutuDokumen = typeof penjaminanMutuDokumen.$inferSelect;
+export type NewPenjaminanMutuDokumen = typeof penjaminanMutuDokumen.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 29. prominent_alumni
+// Data alumni terkemuka Fakultas Teknik UWKS.
+// Soft delete dengan deleted_at.
+// ─────────────────────────────────────────────
+export const prominentAlumni = mysqlTable("prominent_alumni", {
+  id: int("id").primaryKey().autoincrement(),
+  nama: text("nama").notNull(),
+  fotoUrl: text("foto_url"),
+  caption: text("caption"),
+  tahunLulus: int("tahun_lulus"),
+  tempatBekerja: text("tempat_bekerja"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type ProminentAlumni = typeof prominentAlumni.$inferSelect;
+export type NewProminentAlumni = typeof prominentAlumni.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 30. tracer_study (single-record)
+// Menyimpan link pengisian dan tanggal rekap tracer study.
+// ─────────────────────────────────────────────
+export const tracerStudy = mysqlTable("tracer_study", {
+  id: int("id").primaryKey().autoincrement(),
+  linkPengisian: text("link_pengisian"),
+  dataPerTanggal: date("data_per_tanggal"),
+  updatedBy: int("updated_by").references(() => users.id, {
+    onDelete: "set null",
+  }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TracerStudy = typeof tracerStudy.$inferSelect;
+export type NewTracerStudy = typeof tracerStudy.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 31. tracer_study_statistik
+// Jumlah alumni pengisi tracer study per program studi.
+// ─────────────────────────────────────────────
+export const tracerStudyStatistik = mysqlTable("tracer_study_statistik", {
+  id: int("id").primaryKey().autoincrement(),
+  prodiId: int("prodi_id")
+    .notNull()
+    .unique()
+    .references(() => programStudi.id, { onDelete: "cascade" }),
+  jumlahPengisi: int("jumlah_pengisi").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TracerStudyStatistik = typeof tracerStudyStatistik.$inferSelect;
+export type NewTracerStudyStatistik = typeof tracerStudyStatistik.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 32. tracer_alumni (single-record)
+// Menyimpan link pengisian dan tanggal rekap tracer alumni.
+// ─────────────────────────────────────────────
+export const tracerAlumni = mysqlTable("tracer_alumni", {
+  id: int("id").primaryKey().autoincrement(),
+  linkPengisian: text("link_pengisian"),
+  dataPerTanggal: date("data_per_tanggal"),
+  updatedBy: int("updated_by").references(() => users.id, {
+    onDelete: "set null",
+  }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TracerAlumni = typeof tracerAlumni.$inferSelect;
+export type NewTracerAlumni = typeof tracerAlumni.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 33. tracer_alumni_statistik
+// Jumlah alumni pengisi tracer alumni per program studi.
+// ─────────────────────────────────────────────
+export const tracerAlumniStatistik = mysqlTable("tracer_alumni_statistik", {
+  id: int("id").primaryKey().autoincrement(),
+  prodiId: int("prodi_id")
+    .notNull()
+    .unique()
+    .references(() => programStudi.id, { onDelete: "cascade" }),
+  jumlahPengisi: int("jumlah_pengisi").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TracerAlumniStatistik = typeof tracerAlumniStatistik.$inferSelect;
+export type NewTracerAlumniStatistik = typeof tracerAlumniStatistik.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 34. karir_layanan (single-record)
+// Info layanan konsultasi pengembangan karir mahasiswa & alumni.
+// ─────────────────────────────────────────────
+export const karirLayanan = mysqlTable("karir_layanan", {
+  id: int("id").primaryKey().autoincrement(),
+  narasi: text("narasi"),
+  offlineAktif: boolean("offline_aktif").notNull().default(true),
+  lokasi: text("lokasi"),
+  jamLayananOffline: varchar("jam_layanan_offline", { length: 255 }),
+  onlineAktif: boolean("online_aktif").notNull().default(false),
+  kontakPenanggungJawab: varchar("kontak_penanggung_jawab", { length: 255 }),
+  updatedBy: int("updated_by").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type KarirLayanan = typeof karirLayanan.$inferSelect;
+export type NewKarirLayanan = typeof karirLayanan.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 35. jadwal_karir
+// Slot jadwal konsultasi karir online — soft delete.
+// ─────────────────────────────────────────────
+export const jadwalKarir = mysqlTable("jadwal_karir", {
+  id: int("id").primaryKey().autoincrement(),
+  tanggal: date("tanggal").notNull(),
+  jam: varchar("jam", { length: 50 }).notNull(),
+  status: mysqlEnum("status", ["tersedia", "terisi"]).notNull().default("tersedia"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type JadwalKarir = typeof jadwalKarir.$inferSelect;
+export type NewJadwalKarir = typeof jadwalKarir.$inferInsert;
+
+// ─────────────────────────────────────────────
+// 36. lowongan_pekerjaan
+// Informasi lowongan pekerjaan — soft delete.
+// Status "dibuka"/"ditutup" dihitung runtime (deadline >= hari ini).
+// ─────────────────────────────────────────────
+export const lowonganPekerjaan = mysqlTable("lowongan_pekerjaan", {
+  id: int("id").primaryKey().autoincrement(),
+  judul: varchar("judul", { length: 500 }).notNull(),
+  perusahaan: varchar("perusahaan", { length: 255 }),
+  deskripsi: text("deskripsi").notNull(),
+  linkPengajuan: varchar("link_pengajuan", { length: 500 }).notNull(),
+  deadline: date("deadline").notNull(),
+  gambarUrl: text("gambar_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  deletedAt: datetime("deleted_at"),
+});
+
+export type LowonganPekerjaan = typeof lowonganPekerjaan.$inferSelect;
+export type NewLowonganPekerjaan = typeof lowonganPekerjaan.$inferInsert;

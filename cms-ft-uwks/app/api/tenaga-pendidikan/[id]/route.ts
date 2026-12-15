@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { tenagaPendidikan, activityLogs } from "@/lib/db/schema";
 import { tenagaPendidikanUpdateSchema } from "@/lib/validations";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, ne } from "drizzle-orm";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -67,6 +67,26 @@ export async function PUT(request: NextRequest, context: RouteContext) {
           { status: 400 }
         );
       }
+
+      // Bebaskan NUPTK jika masih dipakai oleh record yang sudah soft-deleted
+      const [softDeleted] = await db
+        .select({ id: tenagaPendidikan.id })
+        .from(tenagaPendidikan)
+        .where(
+          and(
+            eq(tenagaPendidikan.nuptk, nuptk),
+            isNotNull(tenagaPendidikan.deletedAt),
+            ne(tenagaPendidikan.id, id)
+          )
+        )
+        .limit(1);
+
+      if (softDeleted) {
+        await db
+          .update(tenagaPendidikan)
+          .set({ nuptk: `${nuptk.slice(0, 12)}-d${softDeleted.id}` })
+          .where(eq(tenagaPendidikan.id, softDeleted.id));
+      }
     }
 
     await db
@@ -130,10 +150,13 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
       );
     }
 
-    // Soft delete: set deleted_at = now()
+    // Soft delete: set deleted_at = now() dan bebaskan NUPTK unik
     await db
       .update(tenagaPendidikan)
-      .set({ deletedAt: new Date() })
+      .set({
+        deletedAt: new Date(),
+        ...(existing.nuptk ? { nuptk: `${existing.nuptk.slice(0, 12)}-d${id}` } : {}),
+      })
       .where(eq(tenagaPendidikan.id, id));
 
     // Catat activity log

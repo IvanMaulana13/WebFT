@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { berita } from "@/lib/db/schema";
 import { beritaUpdateSchema } from "@/lib/validations";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, ne } from "drizzle-orm";
 import { logActivity } from "@/lib/activity-log";
 
 // ─────────────────────────────────────────────
@@ -94,6 +94,21 @@ export async function PUT(
       );
     }
 
+    // Bebaskan slug jika masih dipakai oleh record yang sudah soft-deleted
+    const [softDeletedConflict] = await db
+      .select({ id: berita.id })
+      .from(berita)
+      .where(and(eq(berita.slug, newSlug), isNotNull(berita.deletedAt), ne(berita.id, beritaId)))
+      .limit(1);
+
+    if (softDeletedConflict) {
+      const archivedSlug = `${newSlug.slice(0, 470)}-deleted-${softDeletedConflict.id}-${Date.now()}`;
+      await db
+        .update(berita)
+        .set({ slug: archivedSlug })
+        .where(eq(berita.id, softDeletedConflict.id));
+    }
+
     const resolvedPublishedAt =
       status === "published"
         ? publishedAt
@@ -152,16 +167,17 @@ export async function DELETE(
   if (isNaN(beritaId)) return NextResponse.json({ error: "ID tidak valid" }, { status: 400 });
 
   const [existing] = await db
-    .select({ id: berita.id, title: berita.title })
+    .select({ id: berita.id, title: berita.title, slug: berita.slug })
     .from(berita)
     .where(and(eq(berita.id, beritaId), isNull(berita.deletedAt)))
     .limit(1);
 
   if (!existing) return NextResponse.json({ error: "Berita tidak ditemukan" }, { status: 404 });
 
+  const freedSlug = `${existing.slug.slice(0, 470)}-deleted-${beritaId}-${Date.now()}`;
   await db
     .update(berita)
-    .set({ deletedAt: new Date() })
+    .set({ deletedAt: new Date(), slug: freedSlug })
     .where(eq(berita.id, beritaId));
 
   await logActivity({

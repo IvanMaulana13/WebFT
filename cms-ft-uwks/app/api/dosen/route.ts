@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { dosen, activityLogs } from "@/lib/db/schema";
 import { dosenSchema } from "@/lib/validations";
-import { and, eq, isNull, or, like, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, or, like, sql } from "drizzle-orm";
 
 // ─────────────────────────────────────────────
 // GET /api/dosen
@@ -135,6 +135,28 @@ export async function POST(request: NextRequest) {
         },
         { status: 409 }
       );
+    }
+
+    // Bebaskan nik/kodeDosen/nidn jika masih dipakai oleh record yang sudah soft-deleted
+    const softDeletedConflicts = await db
+      .select({ id: dosen.id, nik: dosen.nik, kodeDosen: dosen.kodeDosen, nidn: dosen.nidn })
+      .from(dosen)
+      .where(
+        and(
+          isNotNull(dosen.deletedAt),
+          or(eq(dosen.nik, nik), eq(dosen.kodeDosen, kodeDosen), eq(dosen.nidn, nidn))
+        )
+      );
+
+    for (const conflict of softDeletedConflicts) {
+      await db
+        .update(dosen)
+        .set({
+          nik: conflict.nik === nik ? `${conflict.nik.slice(0, 22)}-d${conflict.id}` : conflict.nik,
+          kodeDosen: conflict.kodeDosen === kodeDosen ? `${conflict.kodeDosen.slice(0, 12)}-d${conflict.id}` : conflict.kodeDosen,
+          nidn: conflict.nidn === nidn ? `${conflict.nidn.slice(0, 12)}-d${conflict.id}` : conflict.nidn,
+        })
+        .where(eq(dosen.id, conflict.id));
     }
 
     const [result] = await db.insert(dosen).values({

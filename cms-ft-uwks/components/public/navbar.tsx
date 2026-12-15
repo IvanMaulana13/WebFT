@@ -413,9 +413,6 @@ export default function PublicNavbar() {
                       <Link href="/informasi/pmb" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#E5B80B] transition-colors">
                         {t("pmb")}
                       </Link>
-                      <Link href="/informasi/konsultasi-teknik" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#E5B80B] transition-colors">
-                        {t("konsultasiTeknik")}
-                      </Link>
                       <Link href="/informasi/lowongan-kerja" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#E5B80B] transition-colors">
                         {t("lowongan")}
                       </Link>
@@ -807,12 +804,6 @@ export default function PublicNavbar() {
                   className="block px-4 py-2 text-slate-800 hover:bg-slate-50 hover:text-[#002347] transition-colors text-xs font-medium"
                 >
                   {t("pmb")}
-                </Link>
-                <Link
-                  href="/informasi/konsultasi-teknik"
-                  className="block px-4 py-2 text-slate-800 hover:bg-slate-50 hover:text-[#002347] transition-colors text-xs font-medium"
-                >
-                  {t("konsultasiTeknik")}
                 </Link>
                 <Link
                   href="/informasi/lowongan-kerja"

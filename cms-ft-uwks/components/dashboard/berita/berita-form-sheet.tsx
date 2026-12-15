@@ -156,7 +156,12 @@ export function BeritaFormSheet({ open, onOpenChange, berita }: BeritaFormDialog
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 py-1">
+          <form
+            onSubmit={form.handleSubmit(onSubmit, () =>
+              toast.error("Periksa kembali isian form yang belum valid")
+            )}
+            className="space-y-5 py-1"
+          >
             {/* Title */}
             <FormField
               control={form.control}

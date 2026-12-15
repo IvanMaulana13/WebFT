@@ -218,16 +218,20 @@
       "dokumenBelumTersedia": "Dokumen belum tersedia"
     },
     "akreditasi": {
-      "title": "Status Akreditasi Program Studi",
+      "title": "Status Akreditasi",
+      "univTitle": "Akreditasi Universitas",
+      "prodiTitle": "Akreditasi Program Studi",
+      "univName": "Universitas Wijaya Kusuma Surabaya",
       "breadcrumb": "AKREDITASI",
-      "narasi": "Sebagai wujud komitmen terhadap mutu dan keunggulan pendidikan tinggi, seluruh program studi di lingkungan Fakultas Teknik Universitas Wijaya Kusuma Surabaya secara berkala diakreditasi oleh Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT) maupun Lembaga Akreditasi Mandiri Program Studi Keteknikan (LAM Teknik).",
+      "narasi": "Sebagai wujud komitmen terhadap mutu dan keunggulan pendidikan tinggi, Universitas Wijaya Kusuma Surabaya beserta seluruh program studi di lingkungan Fakultas Teknik secara berkala diakreditasi oleh Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT) maupun Lembaga Akreditasi Mandiri Program Studi Keteknikan (LAM Teknik).",
+      "thUnit": "Unit / Institusi",
       "thProdi": "Program Studi",
       "thPeringkat": "Peringkat",
       "thNoSk": "No. SK Akreditasi",
       "thBerlaku": "Berlaku Sampai",
       "thSertifikat": "Sertifikat",
       "unduhSertifikat": "Unduh",
-      "empty": "Belum ada data program studi."
+      "empty": "Belum ada data akreditasi."
     }
   },
   "kemahasiswaan": {
@@ -311,5 +315,265 @@
     },
     "totalFound": "{total} hasil ditemukan",
     "close": "Tutup pencarian"
+  },
+  "pmb": {
+    "metaTitle": "Pendaftaran Mahasiswa Baru",
+    "metaDescription": "Pendaftaran Mahasiswa Baru Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "PENDAFTARAN MAHASISWA BARU",
+    "intro1": "Fakultas Teknik Universitas Wijaya Kusuma Surabaya membuka kesempatan bagi lulusan SMA/SMK/MA atau sederajat untuk melanjutkan pendidikan ke jenjang perguruan tinggi dan mengembangkan potensi akademik serta kompetensi profesional di bidang ilmu pengetahuan, teknologi, dan rekayasa.",
+    "intro2": "Sebagai salah satu fakultas di lingkungan Universitas Wijaya Kusuma Surabaya, Fakultas Teknik berkomitmen menyelenggarakan pendidikan tinggi yang berkualitas melalui pengembangan ilmu pengetahuan, teknologi, penelitian, dan inovasi. Proses pendidikan diarahkan untuk menghasilkan lulusan yang memiliki kompetensi akademik, keterampilan profesional, integritas, kreativitas, serta kemampuan beradaptasi terhadap perkembangan teknologi dan kebutuhan masyarakat.",
+    "prodiSectionTitle": "PROGRAM STUDI",
+    "prodiIntro": "Fakultas Teknik Universitas Wijaya Kusuma Surabaya memiliki tiga program studi yang dapat menjadi pilihan calon mahasiswa sesuai dengan minat, bakat, dan bidang keilmuan yang ingin dikembangkan.",
+    "prodi": {
+      "sipil": {
+        "name": "Program Studi Teknik Sipil",
+        "desc": "Mempelajari perencanaan, perancangan, pelaksanaan, dan pengelolaan infrastruktur serta konstruksi. Bidang keilmuan ini mencakup struktur bangunan, transportasi, geoteknik, sumber daya air, manajemen konstruksi, dan infrastruktur berkelanjutan. Lulusan dipersiapkan untuk berkontribusi dalam pembangunan infrastruktur dan pengembangan lingkungan binaan."
+      },
+      "informatika": {
+        "name": "Program Studi Informatika",
+        "desc": "Berfokus pada pengembangan ilmu komputasi, teknologi informasi, dan sistem digital. Pembelajaran mencakup pemrograman, algoritma, basis data, kecerdasan buatan, jaringan komputer, serta pengembangan perangkat lunak. Lulusan dipersiapkan untuk menghadapi kebutuhan industri digital dan perkembangan teknologi informasi."
+      },
+      "tip": {
+        "name": "Program Studi Teknologi Industri Pertanian",
+        "desc": "Mempelajari penerapan ilmu pengetahuan dan teknologi dalam pengolahan hasil pertanian, pengembangan proses industri, pengendalian mutu, serta pengelolaan sistem industri berbasis sumber daya pertanian. Bidang keilmuan ini diarahkan untuk mendukung pengembangan industri pertanian yang inovatif, produktif, efisien, dan berkelanjutan."
+      }
+    },
+    "pendaftaranSectionTitle": "PENDAFTARAN MAHASISWA BARU",
+    "pendaftaranDesc": "Pendaftaran Mahasiswa Baru Fakultas Teknik Universitas Wijaya Kusuma Surabaya dapat dilakukan secara daring (online) melalui sistem Penerimaan Mahasiswa Baru Universitas Wijaya Kusuma Surabaya. Calon mahasiswa dapat mengakses laman resmi pendaftaran untuk memperoleh informasi mengenai persyaratan administrasi, prosedur pendaftaran, pilihan program studi, tahapan seleksi, serta informasi penerimaan mahasiswa baru lainnya.",
+    "lamanTitle": "LAMAN PENDAFTARAN ONLINE",
+    "lamanLabel": "Portal Resmi PMB UWKS",
+    "daftarButton": "Daftar Sekarang",
+    "brosurSectionTitle": "BROSUR PENDAFTARAN",
+    "brosurUmum": "Umum",
+    "brosurUnduh": "Unduh"
+  },
+  "fasilitas": {
+    "metaTitle": "Fasilitas",
+    "metaDescription": "Fasilitas Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "FASILITAS",
+    "empty": "Belum ada data fasilitas.",
+    "error": "Gagal memuat data fasilitas. Silakan coba beberapa saat lagi.",
+    "close": "Tutup"
+  },
+  "pengabdian": {
+    "metaTitle": "Pengabdian kepada Masyarakat",
+    "metaDescription": "Dokumentasi kegiatan Pengabdian kepada Masyarakat Fakultas Teknik UWKS",
+    "title": "PENGABDIAN KEPADA MASYARAKAT",
+    "filterAll": "Semua",
+    "filterFoto": "Foto",
+    "filterVideo": "Video",
+    "badgeFoto": "Foto",
+    "badgeVideo": "Video",
+    "loadMore": "Muat Lebih Banyak",
+    "empty": "Belum ada dokumentasi pengabdian kepada masyarakat.",
+    "error": "Gagal memuat dokumentasi pengabdian. Silakan coba beberapa saat lagi.",
+    "close": "Tutup"
+  },
+  "jurnalSeminar": {
+    "metaTitle": "Pengelola Jurnal dan Seminar Ilmiah",
+    "metaDescription": "Daftar Pengelola Jurnal dan Seminar Ilmiah Fakultas Teknik UWKS",
+    "title": "PENGELOLA JURNAL DAN SEMINAR ILMIAH",
+    "filterAll": "Semua",
+    "tanggalSubmit": "Tanggal Submit",
+    "penanggungJawab": "Penanggung Jawab",
+    "kunjungi": "Kunjungi",
+    "empty": "Belum ada data untuk kategori ini.",
+    "error": "Gagal memuat data jurnal dan seminar ilmiah. Silakan coba beberapa saat lagi."
+  },
+  "penjaminanMutuPages": {
+    "evaluasi-pembelajaran": "EVALUASI PEMBELAJARAN",
+    "spmi": "SISTEM PENJAMINAN MUTU INTERNAL",
+    "audit-mutu": "AUDIT MUTU INTERNAL",
+    "rtl": "RENCANA TINDAK LANJUT",
+    "rtm": "RAPAT TINJAUAN MANAJEMEN",
+    "kepuasan-layanan": "KEPUASAN LAYANAN",
+    "docCardTitle": "Dokumen",
+    "diperbarui": "Terakhir diperbarui",
+    "unduhDokumen": "Unduh Dokumen",
+    "berkasBelumTersedia": "Berkas belum tersedia",
+    "error": "Gagal memuat data dokumen. Silakan coba beberapa saat lagi."
+  },
+  "komfak": {
+    "metaTitle": "Komisariat Fakultas (KOMFAK)",
+    "metaDescription": "Komisariat Fakultas (KOMFAK) Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "KOMISARIAT FAKULTAS (KOMFAK)",
+    "p1": "Komisariat Fakultas (KOMFAK) merupakan wadah organisasi alumni yang dibentuk berdasarkan masing-masing fakultas di lingkungan Universitas Wijaya Kusuma Surabaya (UWKS). KOMFAK menjadi bagian dari jaringan organisasi Keluarga Alumni Universitas Wijaya Kusuma Surabaya (KAWIKAS).",
+    "p2": "KOMFAK berfungsi sebagai sarana untuk mempererat hubungan kekeluargaan antaralumni, menjaga komunikasi antara alumni dengan almamater, serta mengembangkan jejaring profesional dan kerja sama yang bermanfaat bagi alumni maupun institusi.",
+    "p3": "Dengan demikian, KOMFAK bukan sekadar organisasi perkumpulan alumni, melainkan juga menjadi wadah strategis untuk mengoptimalkan kontribusi alumni terhadap perkembangan fakultas dan universitas.",
+    "p4": "Di lingkungan UWKS, keberadaan KOMFAK memiliki peran penting karena setiap fakultas mempunyai karakteristik keilmuan, bidang profesi, serta jaringan alumni yang berbeda-beda. Melalui komisariat fakultas, potensi tersebut dapat dikelola dan dikembangkan secara lebih terarah.",
+    "subTitle": "KOMFAK Fakultas Teknik UWKS",
+    "p5": "KOMFAK Fakultas Teknik UWKS merupakan wadah komunikasi, koordinasi, dan pengembangan jaringan alumni yang berasal dari Fakultas Teknik Universitas Wijaya Kusuma Surabaya.",
+    "p6": "KOMFAK Teknik memiliki posisi strategis karena alumni Fakultas Teknik tersebar dalam berbagai bidang pekerjaan, baik di sektor konstruksi, teknologi informasi, industri, pemerintahan, pendidikan, maupun sektor swasta.",
+    "p7": "Fakultas Teknik UWKS memiliki tiga program studi yang menjadi basis keanggotaan alumni, yaitu:",
+    "prodi": {
+      "sipil": {
+        "name": "Teknik Sipil",
+        "desc": "mencakup alumni yang berkarier dalam bidang konstruksi, perencanaan, pengawasan, manajemen proyek, infrastruktur, dan konsultansi teknik."
+      },
+      "informatika": {
+        "name": "Informatika",
+        "desc": "mencakup alumni yang berkarier dalam bidang teknologi informasi, pengembangan perangkat lunak, sistem informasi, jaringan komputer, dan transformasi digital."
+      },
+      "tip": {
+        "name": "Teknologi Industri Pertanian",
+        "desc": "mencakup alumni yang berkarier dalam bidang teknologi pengolahan hasil pertanian, industri pangan, manajemen industri, dan pengembangan produk."
+      }
+    },
+    "p8": "Dengan keberagaman bidang keilmuan tersebut, KOMFAK Teknik dapat menjadi penghubung antara berbagai disiplin ilmu dan profesi yang dimiliki oleh para alumninya."
+  },
+  "prominentAlumni": {
+    "metaTitle": "Prominent Alumni",
+    "metaDescription": "Prominent Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "PROMINENT ALUMNI",
+    "p1": "Prominent Alumni atau Alumni Terkemuka merupakan sebutan bagi lulusan Fakultas Teknik Universitas Wijaya Kusuma Surabaya (UWKS) yang memiliki prestasi, reputasi, kontribusi, serta pengaruh positif di bidang profesional, pemerintahan, industri, akademik, kewirausahaan, maupun bidang pengabdian kepada masyarakat.",
+    "p2": "Program Prominent Alumni bukan sekadar menampilkan daftar nama lulusan, melainkan menjadi bentuk apresiasi fakultas terhadap alumni yang telah berhasil mengembangkan karier dan memberikan kontribusi nyata bagi masyarakat.",
+    "p3": "Dalam konteks Fakultas Teknik UWKS, Prominent Alumni dapat menjadi representasi keberhasilan pendidikan dalam menghasilkan lulusan yang kompeten, profesional, berintegritas, dan mampu bersaing di tingkat regional maupun nasional.",
+    "p4": "Fakultas Teknik UWKS sendiri berdiri sejak tahun 1981 dan saat ini menaungi tiga program studi:",
+    "prodi1": "S1 Teknik Sipil.",
+    "prodi2": "S1 Informatika.",
+    "prodi3": "S1 Teknologi Industri Pertanian.",
+    "searchPlaceholder": "Cari nama alumni...",
+    "allYears": "Semua Tahun",
+    "graduationYearLabel": "Tahun Lulus",
+    "graduateOf": "Lulusan {year}",
+    "worksAt": "Bekerja di {place}",
+    "loadMore": "Muat Lebih Banyak",
+    "loading": "Memuat data alumni...",
+    "empty": "Belum ada data alumni terkemuka.",
+    "emptyFiltered": "Tidak ada alumni yang sesuai.",
+    "error": "Gagal memuat data alumni. Silakan coba lagi nanti."
+  },
+  "tracerStudy": {
+    "metaTitle": "Tracer Study",
+    "metaDescription": "Tracer Study Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "TRACER STUDY",
+    "p1": "Tracer Study (Studi Pelacakan Alumni) adalah kegiatan penelusuran terhadap lulusan suatu perguruan tinggi untuk memperoleh informasi mengenai kondisi, aktivitas, perkembangan karier, serta relevansi kompetensi lulusan setelah menyelesaikan pendidikan.",
+    "p2": "Dalam konteks Fakultas Teknik Universitas Wijaya Kusuma Surabaya (UWKS), Tracer Study merupakan kegiatan sistematis untuk mengetahui perjalanan lulusan Program Studi Teknik Sipil, Informatika, dan Teknologi Industri Pertanian setelah menyelesaikan studi.",
+    "p3": "Tracer Study menjadi salah satu instrumen penting dalam mengevaluasi keberhasilan proses pendidikan serta mengukur kesesuaian kompetensi lulusan dengan kebutuhan dunia kerja dan dunia industri.",
+    "goalsTitle": "Tujuan Tracer Study",
+    "goals": {
+      "1": {
+        "lead": "Mengetahui kondisi lulusan",
+        "body": "memperoleh informasi apakah alumni sudah bekerja, berwirausaha, melanjutkan studi, atau sedang mencari pekerjaan."
+      },
+      "2": {
+        "lead": "Mengukur masa tunggu kerja",
+        "body": "mengetahui waktu yang dibutuhkan alumni untuk memperoleh pekerjaan pertama setelah lulus."
+      },
+      "3": {
+        "lead": "Mengetahui relevansi pekerjaan",
+        "body": "mengidentifikasi kesesuaian bidang pekerjaan dengan program studi yang ditempuh."
+      },
+      "4": {
+        "lead": "Mengevaluasi kompetensi lulusan",
+        "body": "mengetahui kesesuaian kemampuan akademik, keterampilan teknis, dan soft skills dengan kebutuhan dunia kerja."
+      },
+      "5": {
+        "lead": "Mendapatkan masukan dari pengguna lulusan",
+        "body": "mengetahui penilaian perusahaan atau instansi terhadap kualitas lulusan."
+      },
+      "6": {
+        "lead": "Mendukung peningkatan mutu pendidikan",
+        "body": "menjadi bahan evaluasi dan pengembangan kurikulum serta proses pembelajaran."
+      }
+    },
+    "ctaTitle": "Isi Tracer Study",
+    "ctaDescription": "Partisipasi Anda sangat berarti bagi pengembangan mutu pendidikan Fakultas Teknik UWKS. Silakan isi formulir Tracer Study melalui tautan berikut.",
+    "ctaButton": "Isi Tracer Study",
+    "ctaUnavailable": "Link pengisian belum tersedia",
+    "statsTitle": "Jumlah Alumni yang Telah Mengisi",
+    "totalLabel": "Total",
+    "dataAsOf": "Data per {date}",
+    "error": "Gagal memuat data Tracer Study. Silakan coba lagi nanti."
+  },
+  "tracerAlumni": {
+    "metaTitle": "Tracer Alumni",
+    "metaDescription": "Tracer Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "TRACER ALUMNI",
+    "p1": "Tracer Alumni atau Penelusuran Alumni merupakan kegiatan yang dilakukan oleh perguruan tinggi untuk mengetahui keberadaan, perkembangan karier, pengalaman kerja, serta kontribusi alumni setelah menyelesaikan pendidikan di perguruan tinggi.",
+    "p2": "Dalam konteks Fakultas Teknik Universitas Wijaya Kusuma Surabaya (UWKS), Tracer Alumni merupakan sarana untuk menjalin komunikasi antara fakultas dengan para lulusan Program Studi Teknik Sipil, Informatika, dan Teknologi Industri Pertanian.",
+    "p3": "Kegiatan ini bertujuan untuk memperoleh data dan informasi mengenai perjalanan alumni setelah lulus, baik yang telah bekerja, berwirausaha, melanjutkan pendidikan, maupun yang sedang mencari pekerjaan.",
+    "goalsTitle": "Tujuan Tracer Alumni",
+    "goals": {
+      "1": {
+        "lead": "Pendataan alumni",
+        "body": "membangun basis data alumni yang terintegrasi dan diperbarui secara berkala."
+      },
+      "2": {
+        "lead": "Pemantauan karier",
+        "body": "mengetahui pekerjaan, jabatan, instansi, dan bidang profesi alumni."
+      },
+      "3": {
+        "lead": "Penguatan jejaring alumni",
+        "body": "mempererat hubungan antara alumni, mahasiswa, program studi, dan fakultas."
+      },
+      "4": {
+        "lead": "Pengembangan kerja sama",
+        "body": "membuka peluang kolaborasi dengan perusahaan, instansi pemerintah, dan dunia industri."
+      },
+      "5": {
+        "lead": "Peningkatan mutu pendidikan",
+        "body": "memperoleh masukan dari alumni sebagai bahan evaluasi dan pengembangan program pendidikan."
+      },
+      "6": {
+        "lead": "Penyebaran informasi",
+        "body": "menjadi sarana penyampaian informasi kegiatan fakultas, peluang kerja, seminar, dan pengembangan profesional."
+      }
+    },
+    "ctaTitle": "Isi Tracer Alumni",
+    "ctaDescription": "Partisipasi Anda membantu Fakultas Teknik UWKS memperbarui basis data alumni dan memperkuat jejaring lulusan. Silakan isi formulir Tracer Alumni melalui tautan berikut.",
+    "ctaButton": "Isi Tracer Alumni",
+    "ctaUnavailable": "Link pengisian belum tersedia",
+    "statsTitle": "Jumlah Alumni yang Telah Mengisi",
+    "totalLabel": "Total",
+    "dataAsOf": "Data per {date}",
+    "error": "Gagal memuat data Tracer Alumni. Silakan coba lagi nanti."
+  },
+  "pengembanganKarir": {
+    "metaTitle": "Pengembangan Karir",
+    "metaDescription": "Layanan Pengembangan Karier Mahasiswa dan Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "PENGEMBANGAN KARIR",
+    "p1": "Pengembangan Karier merupakan layanan yang disediakan oleh Fakultas Teknik Universitas Wijaya Kusuma Surabaya (UWKS) untuk membantu mahasiswa dan alumni dalam mempersiapkan, merencanakan, serta mengembangkan karier profesional sesuai dengan kompetensi, minat, dan kebutuhan dunia kerja.",
+    "p2": "Layanan ini bertujuan menjembatani dunia pendidikan dengan dunia kerja melalui berbagai kegiatan pembekalan keterampilan, informasi peluang kerja, pelatihan profesional, konsultasi karier, serta kerja sama dengan perusahaan dan industri.",
+    "p3": "Dalam pelaksanaannya, layanan Pengembangan Karier dapat ditujukan kepada mahasiswa aktif maupun alumni dari Program Studi Teknik Sipil, Informatika, dan Teknologi Industri Pertanian.",
+    "goalsTitle": "Tujuan Pengembangan Karier",
+    "goals": {
+      "1": "Membantu mahasiswa mempersiapkan diri memasuki dunia kerja.",
+      "2": "Memberikan informasi mengenai peluang kerja sesuai bidang keilmuan.",
+      "3": "Meningkatkan kompetensi teknis (hard skills) dan keterampilan nonteknis (soft skills).",
+      "4": "Memfasilitasi hubungan antara mahasiswa, alumni, dan dunia industri.",
+      "5": "Mendorong pengembangan profesional dan kewirausahaan.",
+      "6": "Meningkatkan daya saing lulusan di tingkat nasional maupun internasional."
+    },
+    "tabOnline": "Konsultasi Online",
+    "tabOffline": "Konsultasi Offline (Tatap Muka)",
+    "kanalKonsultasi": "Kanal Konsultasi Karir Online",
+    "jadwalSubtitle": "Pilih jadwal yang sesuai untuk mengajukan sesi konsultasi karir bersama tim Pengembangan Karir.",
+    "jadwalTersedia": "Jadwal Konsultasi Tersedia",
+    "emptyJadwal": "Belum ada jadwal konsultasi yang dibuka untuk saat ini.",
+    "ajukanKonsultasi": "Ajukan Jadwal Konsultasi",
+    "ruangKonsultasi": "Lokasi Ruangan Konsultasi",
+    "jamLayanan": "Jam Layanan",
+    "dialogTitle": "Ajukan Janji Temu Konsultasi Karir",
+    "dialogDesc": "Lengkapi data diri di bawah ini untuk mengonfirmasi kehadiran sesi konsultasi pada tanggal dan waktu yang dipilih.",
+    "formNama": "Nama Lengkap",
+    "formNpm": "NPM / NIM (atau Tahun Lulus bagi Alumni)",
+    "formKeperluan": "Topik / Keperluan Konsultasi Karir",
+    "formBatal": "Batal",
+    "formKirim": "Kirim Pengajuan",
+    "formMengirim": "Mengirim..."
+  },
+  "lowonganKerja": {
+    "metaTitle": "Lowongan Pekerjaan",
+    "metaDescription": "Informasi Lowongan Pekerjaan untuk Mahasiswa dan Alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
+    "title": "LOWONGAN PEKERJAAN",
+    "narasi": "Informasi lowongan pekerjaan dan peluang karier terbaru dari mitra industri dan instansi bagi mahasiswa tingkat akhir maupun alumni Fakultas Teknik Universitas Wijaya Kusuma Surabaya.",
+    "deadlineLabel": "Deadline Pengajuan",
+    "lamarSekarang": "Lamar Sekarang",
+    "lowonganDitutup": "Lowongan Ditutup",
+    "masihDibuka": "Lowongan Masih Dibuka",
+    "sudahBerakhir": "Lowongan Sudah Berakhir",
+    "empty": "Belum ada informasi lowongan pekerjaan saat ini.",
+    "emptyDesc": "Silakan periksa kembali secara berkala untuk pembaruan peluang karier terbaru."
   }
 }

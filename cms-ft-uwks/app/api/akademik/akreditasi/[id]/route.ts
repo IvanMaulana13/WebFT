@@ -45,20 +45,31 @@ export async function PUT(
     }
 
     const { prodiId, peringkat, noSk, tanggalBerlaku, fileSertifikat } = parsed.data;
+    const normalizedProdiId = prodiId ?? null;
+    let prodiNamaLabel = "Universitas";
 
-    const [prodi] = await db
-      .select({ id: programStudi.id, nama: programStudi.nama })
-      .from(programStudi)
-      .where(eq(programStudi.id, prodiId))
-      .limit(1);
+    if (normalizedProdiId !== null) {
+      const [prodi] = await db
+        .select({ id: programStudi.id, nama: programStudi.nama })
+        .from(programStudi)
+        .where(eq(programStudi.id, normalizedProdiId))
+        .limit(1);
 
-    if (!prodi) {
-      return NextResponse.json({ error: "Program studi tidak ditemukan" }, { status: 422 });
+      if (!prodi) {
+        return NextResponse.json({ error: "Program studi tidak ditemukan" }, { status: 422 });
+      }
+      prodiNamaLabel = prodi.nama;
     }
 
     await db
       .update(akreditasi)
-      .set({ prodiId, peringkat, noSk, tanggalBerlaku: new Date(tanggalBerlaku), fileSertifikat })
+      .set({
+        prodiId: normalizedProdiId,
+        peringkat,
+        noSk,
+        tanggalBerlaku: new Date(tanggalBerlaku),
+        fileSertifikat,
+      })
       .where(eq(akreditasi.id, akreditasiId));
 
     await logActivity({
@@ -66,7 +77,7 @@ export async function PUT(
       action: "update",
       module: "akreditasi",
       recordId: akreditasiId,
-      detail: JSON.stringify({ prodi: prodi.nama, peringkat, noSk }),
+      detail: JSON.stringify({ unit: prodiNamaLabel, peringkat, noSk }),
     });
 
     const [updated] = await db

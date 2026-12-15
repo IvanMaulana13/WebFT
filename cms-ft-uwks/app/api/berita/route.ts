@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { berita } from "@/lib/db/schema";
 import { beritaSchema } from "@/lib/validations";
-import { and, isNull, like, or, eq, desc, gte, lte, sql } from "drizzle-orm";
+import { and, isNotNull, isNull, like, or, eq, desc, gte, lte, sql } from "drizzle-orm";
 import { logActivity } from "@/lib/activity-log";
 import { generateSlug } from "@/lib/utils/slug";
 
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
 
     const { title, slug, content, thumbnailUrl, category, status, publishedAt } = parsed.data;
 
-    // Validasi slug unik
+    // Validasi slug unik pada record aktif
     const [slugConflict] = await db
       .select({ id: berita.id })
       .from(berita)
@@ -105,6 +105,21 @@ export async function POST(request: NextRequest) {
         { error: "Slug sudah digunakan oleh berita lain", field: "slug" },
         { status: 409 }
       );
+    }
+
+    // Bebaskan slug jika masih dipakai oleh record yang sudah soft-deleted
+    const [softDeletedConflict] = await db
+      .select({ id: berita.id })
+      .from(berita)
+      .where(and(eq(berita.slug, slug), isNotNull(berita.deletedAt)))
+      .limit(1);
+
+    if (softDeletedConflict) {
+      const archivedSlug = `${slug.slice(0, 470)}-deleted-${softDeletedConflict.id}-${Date.now()}`;
+      await db
+        .update(berita)
+        .set({ slug: archivedSlug })
+        .where(eq(berita.id, softDeletedConflict.id));
     }
 
     const userId = Number(session.user.id);

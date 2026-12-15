@@ -146,7 +146,7 @@ export function KonselingLayananForm() {
                       <FormItem>
                         <FormLabel>Lokasi Ruangan <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
-                          <Input placeholder="cth: Ruang Konseling Gd. Dekanat Lt. 1" disabled={mutation.isPending} {...field} />
+                          <Input placeholder="cth: Ruang Konseling Gd. Dekanat Lt. 2" disabled={mutation.isPending} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

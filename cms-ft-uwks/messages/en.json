@@ -218,16 +218,20 @@
       "dokumenBelumTersedia": "Document not available yet"
     },
     "akreditasi": {
-      "title": "Study Program Accreditation Status",
+      "title": "Accreditation Status",
+      "univTitle": "University Accreditation",
+      "prodiTitle": "Study Program Accreditation",
+      "univName": "Universitas Wijaya Kusuma Surabaya",
       "breadcrumb": "ACCREDITATION",
-      "narasi": "As a testament to our steadfast dedication to academic rigor and institutional excellence, all study programs within the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya, undergo rigorous accreditation by the National Accreditation Board for Higher Education (BAN-PT) and the Independent Accreditation Agency for Engineering Programs (LAM Teknik).",
+      "narasi": "As a testament to our steadfast dedication to academic rigor and institutional excellence, Universitas Wijaya Kusuma Surabaya and all study programs within the Faculty of Engineering undergo rigorous accreditation by the National Accreditation Board for Higher Education (BAN-PT) and the Independent Accreditation Agency for Engineering Programs (LAM Teknik).",
+      "thUnit": "Unit / Institution",
       "thProdi": "Study Program",
       "thPeringkat": "Accreditation Grade",
       "thNoSk": "Decree (SK) Number",
       "thBerlaku": "Valid Until",
       "thSertifikat": "Certificate",
       "unduhSertifikat": "Download",
-      "empty": "No study program accreditation data available."
+      "empty": "No accreditation data available."
     }
   },
   "kemahasiswaan": {
@@ -311,5 +315,265 @@
     },
     "totalFound": "{total} results found",
     "close": "Close search"
+  },
+  "pmb": {
+    "metaTitle": "New Student Admissions",
+    "metaDescription": "New Student Admissions for the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "NEW STUDENT ADMISSIONS",
+    "intro1": "The Faculty of Engineering, Universitas Wijaya Kusuma Surabaya, invites graduates of SMA/SMK/MA or equivalent institutions to pursue higher education and develop their academic potential and professional competencies in science, technology, and engineering.",
+    "intro2": "As one of the faculties within Universitas Wijaya Kusuma Surabaya, the Faculty of Engineering is committed to delivering high-quality higher education through the advancement of science, technology, research, and innovation. The educational process is directed toward producing graduates who possess strong academic competence, professional skills, integrity, creativity, and the ability to adapt to technological developments and societal needs.",
+    "prodiSectionTitle": "STUDY PROGRAMS",
+    "prodiIntro": "The Faculty of Engineering, Universitas Wijaya Kusuma Surabaya, offers three study programs that prospective students may choose in accordance with their interests, talents, and desired fields of expertise.",
+    "prodi": {
+      "sipil": {
+        "name": "Civil Engineering Study Program",
+        "desc": "Covers the planning, design, implementation, and management of infrastructure and construction. This discipline encompasses building structures, transportation, geotechnics, water resources, construction management, and sustainable infrastructure. Graduates are prepared to contribute to infrastructure development and the advancement of the built environment."
+      },
+      "informatika": {
+        "name": "Informatics Study Program",
+        "desc": "Focuses on the development of computational science, information technology, and digital systems. Learning encompasses programming, algorithms, databases, artificial intelligence, computer networks, and software engineering. Graduates are prepared to meet the demands of the digital industry and ongoing advancements in information technology."
+      },
+      "tip": {
+        "name": "Agro-Industrial Technology Study Program",
+        "desc": "Studies the application of science and technology in agricultural product processing, industrial process development, quality control, and the management of agricultural resource-based industrial systems. This field is directed toward supporting the development of an innovative, productive, efficient, and sustainable agro-industry."
+      }
+    },
+    "pendaftaranSectionTitle": "NEW STUDENT ADMISSIONS",
+    "pendaftaranDesc": "New Student Admissions for the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya, can be completed online through the Universitas Wijaya Kusuma Surabaya New Student Admissions system. Prospective students can access the official registration portal to obtain information regarding administrative requirements, registration procedures, study program options, selection stages, and other admission details.",
+    "lamanTitle": "ONLINE REGISTRATION PORTAL",
+    "lamanLabel": "Official UWKS Admissions Portal",
+    "daftarButton": "Register Now",
+    "brosurSectionTitle": "ADMISSION BROCHURES",
+    "brosurUmum": "General",
+    "brosurUnduh": "Download"
+  },
+  "fasilitas": {
+    "metaTitle": "Facilities",
+    "metaDescription": "Facilities of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "FACILITIES",
+    "empty": "No facility data available.",
+    "error": "Failed to load facility data. Please try again later.",
+    "close": "Close"
+  },
+  "pengabdian": {
+    "metaTitle": "Community Service",
+    "metaDescription": "Community Service Documentation of the Faculty of Engineering, UWKS",
+    "title": "COMMUNITY SERVICE",
+    "filterAll": "All",
+    "filterFoto": "Photos",
+    "filterVideo": "Videos",
+    "badgeFoto": "Photo",
+    "badgeVideo": "Video",
+    "loadMore": "Load More",
+    "empty": "No community service documentation available.",
+    "error": "Failed to load community service documentation. Please try again later.",
+    "close": "Close"
+  },
+  "jurnalSeminar": {
+    "metaTitle": "Journal Management & Scientific Seminars",
+    "metaDescription": "Journal Management & Scientific Seminars of the Faculty of Engineering, UWKS",
+    "title": "JOURNAL MANAGEMENT & SCIENTIFIC SEMINARS",
+    "filterAll": "All",
+    "tanggalSubmit": "Submitted Date",
+    "penanggungJawab": "Person in Charge",
+    "kunjungi": "Visit",
+    "empty": "No data available for this category.",
+    "error": "Failed to load journal and seminar data. Please try again later."
+  },
+  "penjaminanMutuPages": {
+    "evaluasi-pembelajaran": "LEARNING EVALUATION",
+    "spmi": "INTERNAL QUALITY ASSURANCE SYSTEM",
+    "audit-mutu": "INTERNAL QUALITY AUDIT",
+    "rtl": "FOLLOW-UP ACTION PLAN",
+    "rtm": "MANAGEMENT REVIEW MEETING",
+    "kepuasan-layanan": "SERVICE SATISFACTION",
+    "docCardTitle": "Document",
+    "diperbarui": "Last updated",
+    "unduhDokumen": "Download Document",
+    "berkasBelumTersedia": "File not available yet",
+    "error": "Failed to load document data. Please try again later."
+  },
+  "komfak": {
+    "metaTitle": "Faculty Commissariat (KOMFAK)",
+    "metaDescription": "Faculty Commissariat (KOMFAK) of Alumni of the Faculty of Engineering, UWKS",
+    "title": "FACULTY COMMISSARIAT (KOMFAK)",
+    "p1": "The Faculty Commissariat (KOMFAK) is an alumni organization established for each faculty within Universitas Wijaya Kusuma Surabaya (UWKS). KOMFAK is part of the alumni organization network of Keluarga Alumni Universitas Wijaya Kusuma Surabaya (KAWIKAS).",
+    "p2": "KOMFAK serves as a platform to strengthen familial bonds among alumni, maintain communication between alumni and their alma mater, and develop professional networks and collaborations that benefit both alumni and the institution.",
+    "p3": "Accordingly, KOMFAK is not merely an alumni gathering organization, but also a strategic forum to optimize alumni contributions to the advancement of the faculty and university.",
+    "p4": "Within UWKS, the existence of KOMFAK plays an important role because each faculty has distinct academic characteristics, professional fields, and alumni networks. Through the faculty commissariat, these potentials can be managed and developed in a more focused manner.",
+    "subTitle": "KOMFAK Faculty of Engineering UWKS",
+    "p5": "KOMFAK of the Faculty of Engineering UWKS is a forum for communication, coordination, and alumni network development for graduates of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya.",
+    "p6": "KOMFAK Engineering holds a strategic position as alumni of the Faculty of Engineering work across diverse sectors, including construction, information technology, manufacturing and industry, government, education, and the private sector.",
+    "p7": "The Faculty of Engineering UWKS has three study programs that form the basis of alumni membership, namely:",
+    "prodi": {
+      "sipil": {
+        "name": "Civil Engineering",
+        "desc": "encompasses alumni pursuing careers in construction, planning, supervision, project management, infrastructure, and engineering consultancy."
+      },
+      "informatika": {
+        "name": "Informatics",
+        "desc": "encompasses alumni pursuing careers in information technology, software development, information systems, computer networks, and digital transformation."
+      },
+      "tip": {
+        "name": "Agro-Industrial Technology",
+        "desc": "encompasses alumni pursuing careers in agricultural product processing technology, food industry, industrial management, and product development."
+      }
+    },
+    "p8": "With this diversity of academic disciplines, KOMFAK Engineering can serve as a bridge connecting the various fields of knowledge and professions of its alumni."
+  },
+  "prominentAlumni": {
+    "metaTitle": "Prominent Alumni",
+    "metaDescription": "Prominent Alumni of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "PROMINENT ALUMNI",
+    "p1": "Prominent Alumni refers to graduates of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya (UWKS), who have demonstrated distinguished achievements, reputation, contributions, and positive impact across professional, government, industrial, academic, entrepreneurial, and community service sectors.",
+    "p2": "The Prominent Alumni program goes beyond simply showcasing a list of graduate names; it serves as the faculty's appreciation for alumni who have successfully built their careers and made tangible contributions to society.",
+    "p3": "Within the context of the Faculty of Engineering at UWKS, Prominent Alumni represent the success of the faculty's education in producing competent, professional, and high-integrity graduates capable of competing at both regional and national levels.",
+    "p4": "Established in 1981, the Faculty of Engineering at UWKS currently oversees three undergraduate study programs:",
+    "prodi1": "Bachelor's in Civil Engineering.",
+    "prodi2": "Bachelor's in Informatics.",
+    "prodi3": "Bachelor's in Agro-Industrial Technology.",
+    "searchPlaceholder": "Search alumni name...",
+    "allYears": "All Years",
+    "graduationYearLabel": "Graduation Year",
+    "graduateOf": "Class of {year}",
+    "worksAt": "Works at {place}",
+    "loadMore": "Load More",
+    "loading": "Loading alumni data...",
+    "empty": "No prominent alumni data available yet.",
+    "emptyFiltered": "No matching alumni found.",
+    "error": "Failed to load alumni data. Please try again later."
+  },
+  "tracerStudy": {
+    "metaTitle": "Tracer Study",
+    "metaDescription": "Alumni Tracer Study of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "TRACER STUDY",
+    "p1": "A Tracer Study (Alumni Tracking Study) is a survey conducted on graduates of a higher education institution to obtain information regarding their current status, activities, career progression, and the relevance of their competencies after completing their education.",
+    "p2": "Within the Faculty of Engineering at Universitas Wijaya Kusuma Surabaya (UWKS), the Tracer Study is a systematic initiative to track the career paths of graduates from the Civil Engineering, Informatics, and Agro-Industrial Technology study programs after graduation.",
+    "p3": "The Tracer Study serves as an essential instrument for evaluating the effectiveness of the educational process and measuring how well graduate competencies align with the demands of the workforce and industry.",
+    "goalsTitle": "Objectives of the Tracer Study",
+    "goals": {
+      "1": {
+        "lead": "Assess graduate status",
+        "body": "obtain information on whether alumni are employed, self-employed, pursuing further studies, or seeking employment."
+      },
+      "2": {
+        "lead": "Measure job search duration",
+        "body": "determine the time required for alumni to secure their first job after graduation."
+      },
+      "3": {
+        "lead": "Evaluate job relevance",
+        "body": "identify the alignment between the alumni's field of employment and their completed study program."
+      },
+      "4": {
+        "lead": "Evaluate graduate competencies",
+        "body": "assess the alignment of academic capabilities, technical skills, and soft skills with workplace requirements."
+      },
+      "5": {
+        "lead": "Gather employer feedback",
+        "body": "obtain assessments from companies or institutions regarding the quality of graduates."
+      },
+      "6": {
+        "lead": "Support educational quality improvement",
+        "body": "serve as a basis for curriculum evaluation and development as well as the learning process."
+      }
+    },
+    "ctaTitle": "Fill Out Tracer Study",
+    "ctaDescription": "Your participation is invaluable to improving the educational quality of the Faculty of Engineering at UWKS. Please complete the Tracer Study form via the link below.",
+    "ctaButton": "Fill Out Tracer Study",
+    "ctaUnavailable": "Survey link is not yet available",
+    "statsTitle": "Number of Alumni Respondents",
+    "totalLabel": "Total",
+    "dataAsOf": "Data as of {date}",
+    "error": "Failed to load Tracer Study data. Please try again later."
+  },
+  "tracerAlumni": {
+    "metaTitle": "Alumni Tracer",
+    "metaDescription": "Alumni Tracer of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "TRACER ALUMNI",
+    "p1": "Alumni Tracer (Alumni Tracking) is an initiative conducted by a higher education institution to ascertain the whereabouts, career progression, work experience, and contributions of graduates after completing their university education.",
+    "p2": "Within the Faculty of Engineering at Universitas Wijaya Kusuma Surabaya (UWKS), the Alumni Tracer serves as a medium to maintain communication between the faculty and graduates of the Civil Engineering, Informatics, and Agro-Industrial Technology study programs.",
+    "p3": "This activity aims to gather data and information regarding alumni journeys after graduation, whether they are employed, self-employed, pursuing further education, or seeking employment.",
+    "goalsTitle": "Objectives of the Alumni Tracer",
+    "goals": {
+      "1": {
+        "lead": "Alumni database",
+        "body": "build an integrated alumni database that is updated periodically."
+      },
+      "2": {
+        "lead": "Career monitoring",
+        "body": "identify the occupations, positions, institutions, and professional fields of alumni."
+      },
+      "3": {
+        "lead": "Strengthening alumni networks",
+        "body": "foster closer ties among alumni, students, study programs, and the faculty."
+      },
+      "4": {
+        "lead": "Partnership development",
+        "body": "open opportunities for collaboration with companies, government agencies, and industry partners."
+      },
+      "5": {
+        "lead": "Educational quality improvement",
+        "body": "obtain feedback from alumni as input for evaluating and developing academic programs."
+      },
+      "6": {
+        "lead": "Information dissemination",
+        "body": "serve as a channel for sharing faculty activities, job opportunities, seminars, and professional development."
+      }
+    },
+    "ctaTitle": "Fill Out Alumni Tracer",
+    "ctaDescription": "Your participation helps the Faculty of Engineering at UWKS update its alumni database and strengthen graduate networks. Please complete the Alumni Tracer form via the link below.",
+    "ctaButton": "Fill Out Alumni Tracer",
+    "ctaUnavailable": "Survey link is not yet available",
+    "statsTitle": "Number of Alumni Respondents",
+    "totalLabel": "Total",
+    "dataAsOf": "Data as of {date}",
+    "error": "Failed to load Alumni Tracer data. Please try again later."
+  },
+  "pengembanganKarir": {
+    "metaTitle": "Career Development",
+    "metaDescription": "Career Development Services for Students and Alumni of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "CAREER DEVELOPMENT",
+    "p1": "Career Development is a service provided by the Faculty of Engineering at Universitas Wijaya Kusuma Surabaya (UWKS) to assist students and alumni in preparing, planning, and advancing their professional careers in alignment with their competencies, interests, and industry demands.",
+    "p2": "This service aims to bridge higher education and the professional world through skill-building workshops, job opportunity information, professional training, career consultation, and partnerships with companies and industries.",
+    "p3": "In practice, Career Development services are dedicated to both active students and alumni from the Civil Engineering, Informatics, and Agro-Industrial Technology study programs.",
+    "goalsTitle": "Objectives of Career Development",
+    "goals": {
+      "1": "Assist students in preparing themselves to enter the workforce.",
+      "2": "Provide information on job opportunities aligned with their academic fields.",
+      "3": "Enhance technical competencies (hard skills) and non-technical skills (soft skills).",
+      "4": "Facilitate connections among students, alumni, and industry partners.",
+      "5": "Encourage professional development and entrepreneurship.",
+      "6": "Improve graduate competitiveness at both national and international levels."
+    },
+    "tabOnline": "Online Consultation",
+    "tabOffline": "In-Person Consultation (Offline)",
+    "kanalKonsultasi": "Online Career Consultation Channel",
+    "jadwalSubtitle": "Select a convenient schedule to book a career consultation session.",
+    "jadwalTersedia": "Available Consultation Sessions",
+    "emptyJadwal": "No consultation sessions are currently open at this time.",
+    "ajukanKonsultasi": "Book a Consultation Session",
+    "ruangKonsultasi": "In-Person Consultation Room Location",
+    "jamLayanan": "Service Hours",
+    "dialogTitle": "Book Career Consultation Appointment",
+    "dialogDesc": "Complete the form below to confirm your consultation session on the chosen date and time.",
+    "formNama": "Full Name",
+    "formNpm": "Student ID / Graduation Year (for Alumni)",
+    "formKeperluan": "Career Consultation Topic / Purpose",
+    "formBatal": "Cancel",
+    "formKirim": "Submit Booking",
+    "formMengirim": "Submitting..."
+  },
+  "lowonganKerja": {
+    "metaTitle": "Job Opportunities",
+    "metaDescription": "Job Opportunities and Career Openings for Students and Alumni of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya",
+    "title": "JOB OPPORTUNITIES",
+    "narasi": "Latest job vacancies and career opportunities from industry partners and institutions for final-year students and alumni of the Faculty of Engineering, Universitas Wijaya Kusuma Surabaya.",
+    "deadlineLabel": "Application Deadline",
+    "lamarSekarang": "Apply Now",
+    "lowonganDitutup": "Closed",
+    "masihDibuka": "Open Vacancies",
+    "sudahBerakhir": "Closed Vacancies",
+    "empty": "No job vacancies are available at this time.",
+    "emptyDesc": "Please check back regularly for the latest career opportunity updates."
   }
 }

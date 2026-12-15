@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Upload, FileText, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,12 +11,12 @@ interface DocumentUploadProps {
   onClear?: () => void;
   accept?: string; // default: PDF only
   label?: string;
+  endpoint?: string; // default: /api/upload/document
   className?: string;
 }
 
 /**
- * Reusable document upload component untuk modul Akademik.
- * Upload ke /api/upload/document (PDF/image, max 10MB).
+ * Reusable document upload component untuk modul Akademik & Penjaminan Mutu.
  */
 export function DocumentUpload({
   value,
@@ -24,6 +24,7 @@ export function DocumentUpload({
   onClear,
   accept = ".pdf",
   label = "Upload Dokumen",
+  endpoint = "/api/upload/document",
   className,
 }: DocumentUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -31,9 +32,12 @@ export function DocumentUpload({
   const [error, setError] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string>(() => {
     if (!value) return "";
-    // Ambil nama file dari URL
     return value.split("/").pop() ?? "";
   });
+
+  useEffect(() => {
+    setFileName(value ? value.split("/").pop() ?? "" : "");
+  }, [value]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -46,7 +50,7 @@ export function DocumentUpload({
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await fetch("/api/upload/document", {
+      const res = await fetch(endpoint, {
         method: "POST",
         body: formData,
       });

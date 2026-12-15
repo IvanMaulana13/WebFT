@@ -367,7 +367,7 @@ export default function PengaturanPage() {
                   </CardTitle>
                   <CardDescription>
                     Video latar belakang yang ditampilkan di halaman utama website.
-                    Format MP4 atau WebM, maksimal 20MB.
+                    Format MP4 atau WebM, maksimal 50MB.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5">

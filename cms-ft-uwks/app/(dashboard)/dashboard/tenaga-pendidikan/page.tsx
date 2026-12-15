@@ -217,7 +217,7 @@ function FormDialog({ open, onClose, defaultValues }: FormDialogProps) {
     try {
       setUploading(true);
       const url = await uploadPhoto(file);
-      setValue("photoUrl", url);
+      setValue("photoUrl", url, { shouldDirty: true, shouldValidate: true });
       setPreviewUrl(url);
       toast.success("Foto berhasil diunggah");
     } catch (err) {
@@ -247,7 +247,13 @@ function FormDialog({ open, onClose, defaultValues }: FormDialogProps) {
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-2">
+        <form
+          onSubmit={handleSubmit(onSubmit, () =>
+            toast.error("Periksa kembali isian form yang belum valid")
+          )}
+          className="space-y-4 py-2"
+        >
+          <input type="hidden" {...register("photoUrl")} />
           {/* Foto Upload */}
           <div className="flex flex-col items-center gap-3">
             <div className="relative w-24 h-24 rounded-full overflow-hidden bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
@@ -284,6 +290,9 @@ function FormDialog({ open, onClose, defaultValues }: FormDialogProps) {
               disabled={uploading}
             />
             <p className="text-xs text-gray-400">JPG, PNG, WebP • Maks 2MB</p>
+            {errors.photoUrl && (
+              <p className="text-xs text-red-500">{errors.photoUrl.message}</p>
+            )}
           </div>
 
           {/* NUPTK */}

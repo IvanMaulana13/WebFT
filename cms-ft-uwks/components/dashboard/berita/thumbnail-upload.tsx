@@ -12,7 +12,7 @@ interface ThumbnailUploadProps {
   disabled?: boolean;
 }
 
-const MAX_SIZE = 2 * 1024 * 1024;
+const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export function ThumbnailUpload({ value, onChange, disabled }: ThumbnailUploadProps) {
@@ -25,7 +25,7 @@ export function ThumbnailUpload({ value, onChange, disabled }: ThumbnailUploadPr
       return;
     }
     if (file.size > MAX_SIZE) {
-      toast.error("Ukuran file melebihi 2MB.");
+      toast.error("Ukuran file melebihi 5MB.");
       return;
     }
 

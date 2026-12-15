@@ -207,6 +207,7 @@ CREATE TABLE IF NOT EXISTS `program_studi` (
   `id` INT AUTO_INCREMENT NOT NULL,
   `nama` VARCHAR(255) NOT NULL,
   `kode` VARCHAR(20) NOT NULL,
+  `logo_url` VARCHAR(500) DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -424,3 +425,118 @@ VALUES
   (11, 'PT Wijaya Karya (WIKA)', 'lembaga', 'https://placehold.co/200x100?text=PT+WIKA', 'Praktik Kerja Lapangan', '2025-05-25', 'Praktek lapangan mahasiswa teknik sipil di proyek nasional', 'https://wika.co.id', 4),
   (12, 'Badan Riset dan Inovasi Nasional (BRIN)', 'lembaga', 'https://placehold.co/200x100?text=BRIN', 'Beasiswa & Riset Industri', '2025-06-15', 'Pendanaan skripsi dan penelitian rekayasa terapan', 'https://brin.go.id', 5)
 ON DUPLICATE KEY UPDATE `partner_name` = VALUES(`partner_name`);
+
+-- --------------------------------------------------------------------
+-- 22. pmb_info & pmb_brosur
+-- --------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `pmb_info` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `link_pendaftaran` TEXT NOT NULL,
+  `updated_by` INT DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_pmb_info_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `pmb_info` (`id`, `link_pendaftaran`, `updated_by`)
+VALUES (1, 'https://daftar.uwks.ac.id', NULL)
+ON DUPLICATE KEY UPDATE `id` = 1;
+
+CREATE TABLE IF NOT EXISTS `pmb_brosur` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `judul` TEXT NOT NULL,
+  `prodi_id` INT DEFAULT NULL,
+  `file_url` TEXT NOT NULL,
+  `order_index` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pmb_brosur_prodi_id_idx` (`prodi_id`),
+  CONSTRAINT `fk_pmb_brosur_prodi` FOREIGN KEY (`prodi_id`) REFERENCES `program_studi` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------------------
+-- 23. fasilitas
+-- --------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `fasilitas` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `nama_ruangan` TEXT NOT NULL,
+  `foto_url` TEXT NOT NULL,
+  `order_index` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------------------
+-- 24. pengabdian_media & jurnal_seminar
+-- --------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `pengabdian_media` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `media_type` ENUM('foto', 'video') NOT NULL,
+  `file_url` TEXT DEFAULT NULL,
+  `video_link` TEXT DEFAULT NULL,
+  `caption` TEXT NOT NULL,
+  `tanggal_kegiatan` DATE DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `jurnal_seminar` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `jenis` ENUM('axial', 'melek_it', 'peniti_bangsa', 'seminar') NOT NULL,
+  `nama` TEXT NOT NULL,
+  `tanggal_submit` DATE NOT NULL,
+  `penanggung_jawab` TEXT DEFAULT NULL,
+  `link_url` TEXT DEFAULT NULL,
+  `deskripsi` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------------------
+-- 25. penjaminan_mutu_dokumen
+-- --------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `penjaminan_mutu_dokumen` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `slug` ENUM('evaluasi-pembelajaran', 'spmi', 'audit-mutu', 'rtl', 'rtm', 'kepuasan-layanan') NOT NULL,
+  `narasi` TEXT NOT NULL,
+  `file_url` TEXT DEFAULT NULL,
+  `keterangan_berkas` TEXT DEFAULT NULL,
+  `updated_by` INT DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `penjaminan_mutu_dokumen_slug_unique` (`slug`),
+  CONSTRAINT `fk_penjaminan_mutu_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `penjaminan_mutu_dokumen` (`slug`, `narasi`, `file_url`, `keterangan_berkas`)
+VALUES
+  ('evaluasi-pembelajaran', 'Evaluasi Pembelajaran merupakan proses penilaian terhadap pelaksanaan kegiatan belajar mengajar di Fakultas Teknik, mencakup kesesuaian proses perkuliahan, capaian pembelajaran, dan kualitas layanan pengajaran. Hasil evaluasi menjadi dasar perbaikan mutu pembelajaran secara berkelanjutan.', NULL, NULL),
+  ('spmi', 'Sistem Penjaminan Mutu Internal (SPMI) adalah rangkaian kegiatan sistematis yang dijalankan secara mandiri oleh perguruan tinggi untuk mengendalikan dan meningkatkan mutu penyelenggaraan pendidikan secara berencana dan berkelanjutan. Dokumen SPMI menjadi acuan pelaksanaan penjaminan mutu di Fakultas Teknik.', NULL, NULL),
+  ('audit-mutu', 'Audit Mutu Internal (AMI) adalah pemeriksaan sistematis dan independen untuk memastikan pelaksanaan kegiatan di Fakultas Teknik sesuai dengan standar mutu yang telah ditetapkan. Hasil audit digunakan sebagai bahan perbaikan dan peningkatan mutu.', NULL, NULL),
+  ('rtl', 'Rencana Tindak Lanjut (RTL) memuat langkah-langkah perbaikan atas temuan hasil audit dan evaluasi mutu, lengkap dengan penanggung jawab dan target waktu penyelesaiannya.', NULL, NULL),
+  ('rtm', 'Rapat Tinjauan Manajemen (RTM) adalah forum pimpinan untuk meninjau pelaksanaan sistem penjaminan mutu, hasil audit, dan tindak lanjutnya, serta menetapkan keputusan untuk peningkatan mutu fakultas.', NULL, NULL),
+  ('kepuasan-layanan', 'Survei kepuasan layanan mengukur tingkat kepuasan mahasiswa, dosen, tenaga kependidikan, dan pemangku kepentingan terhadap layanan Fakultas Teknik. Hasilnya menjadi bahan perbaikan kualitas layanan secara berkelanjutan.', NULL, NULL)
+ON DUPLICATE KEY UPDATE `slug` = VALUES(`slug`);
+
+-- --------------------------------------------------------------------
+-- 26. prominent_alumni
+-- --------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `prominent_alumni` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `nama` TEXT NOT NULL,
+  `foto_url` TEXT DEFAULT NULL,
+  `tahun_lulus` INT NOT NULL,
+  `tempat_bekerja` TEXT NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
