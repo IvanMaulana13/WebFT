@@ -12,7 +12,7 @@ interface LogoUploadProps {
   disabled?: boolean;
 }
 
-const MAX_SIZE = 2 * 1024 * 1024;
+const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"];
 
 export function LogoUpload({ value, onChange, disabled }: LogoUploadProps) {
@@ -25,7 +25,7 @@ export function LogoUpload({ value, onChange, disabled }: LogoUploadProps) {
       return;
     }
     if (file.size > MAX_SIZE) {
-      toast.error("Ukuran file melebihi 2MB.");
+      toast.error("Ukuran file melebihi 5MB.");
       return;
     }
 
@@ -38,12 +38,12 @@ export function LogoUpload({ value, onChange, disabled }: LogoUploadProps) {
       const json = await res.json();
 
       if (!res.ok) {
-        toast.error(json.error ?? "Gagal mengupload logo");
+        toast.error(json.error ?? "Gagal mengupload gambar");
         return;
       }
 
       onChange(json.url);
-      toast.success("Logo berhasil diupload");
+      toast.success("Gambar berhasil diupload");
     } catch {
       toast.error("Terjadi kesalahan saat mengupload");
     } finally {

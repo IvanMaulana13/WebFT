@@ -53,7 +53,7 @@ interface ProgramStudi {
 
 interface AkreditasiRow {
   id: number;
-  prodiId: number;
+  prodiId: number | null;
   prodiNama: string | null;
   peringkat: string;
   noSk: string;
@@ -64,6 +64,7 @@ interface AkreditasiRow {
 }
 
 interface FormState {
+  kategori: "universitas" | "prodi";
   prodiId: string;
   peringkat: string;
   noSk: string;
@@ -72,7 +73,12 @@ interface FormState {
 }
 
 const EMPTY_FORM: FormState = {
-  prodiId: "", peringkat: "", noSk: "", tanggalBerlaku: "", fileSertifikat: "",
+  kategori: "prodi",
+  prodiId: "",
+  peringkat: "",
+  noSk: "",
+  tanggalBerlaku: "",
+  fileSertifikat: "",
 };
 
 // Badge warna berdasarkan peringkat
@@ -131,7 +137,7 @@ export function AkreditasiTable() {
   const saveMutation = useMutation({
     mutationFn: async () => {
       const payload = {
-        prodiId: parseInt(form.prodiId),
+        prodiId: form.kategori === "universitas" ? null : parseInt(form.prodiId, 10),
         peringkat: form.peringkat,
         noSk: form.noSk,
         tanggalBerlaku: form.tanggalBerlaku,
@@ -177,8 +183,21 @@ export function AkreditasiTable() {
   // ─── Columns ───────────────────────────────
   const columns = [
     columnHelper.accessor("prodiNama", {
-      header: "Program Studi",
-      cell: (info) => <span className="font-medium text-gray-900">{info.getValue() ?? "—"}</span>,
+      header: "Unit / Program Studi",
+      cell: ({ row }) => {
+        if (row.original.prodiId === null) {
+          return (
+            <Badge className="bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-100">
+              Universitas
+            </Badge>
+          );
+        }
+        return (
+          <span className="font-medium text-gray-900">
+            {row.original.prodiNama ?? "—"}
+          </span>
+        );
+      },
     }),
     columnHelper.accessor("peringkat", {
       header: "Peringkat",
@@ -229,7 +248,8 @@ export function AkreditasiTable() {
             onClick={() => {
               setEditTarget(row.original);
               setForm({
-                prodiId: String(row.original.prodiId),
+                kategori: row.original.prodiId === null ? "universitas" : "prodi",
+                prodiId: row.original.prodiId !== null ? String(row.original.prodiId) : "",
                 peringkat: row.original.peringkat,
                 noSk: row.original.noSk,
                 tanggalBerlaku: row.original.tanggalBerlaku?.split("T")[0] ?? "",
@@ -261,13 +281,21 @@ export function AkreditasiTable() {
       {/* Toolbar */}
       <div className="flex flex-wrap gap-2 items-center">
         <Select value={prodiFilter} onValueChange={(v) => setProdiFilter(v ?? "all")}>
-          <SelectTrigger className="w-48">
-            <SelectValue placeholder="Semua Prodi" />
+          <SelectTrigger className="w-52">
+            <SelectValue>
+              {prodiFilter === "all"
+                ? "Semua Unit / Prodi"
+                : prodiFilter === "universitas"
+                  ? "Universitas"
+                  : prodiList.find((p) => String(p.id) === prodiFilter)?.nama ??
+                    "Semua Unit / Prodi"}
+            </SelectValue>
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Semua Prodi</SelectItem>
+          <SelectContent alignItemWithTrigger={false} className="p-1">
+            <SelectItem value="all" className="pr-9">Semua Unit / Prodi</SelectItem>
+            <SelectItem value="universitas" className="pr-9">Universitas</SelectItem>
             {prodiList.map((p) => (
-              <SelectItem key={p.id} value={String(p.id)}>{p.nama}</SelectItem>
+              <SelectItem key={p.id} value={String(p.id)} className="pr-9">{p.nama}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -300,6 +328,7 @@ export function AkreditasiTable() {
             <p className="text-gray-400 text-sm mt-1">Klik "Tambah Akreditasi" untuk mulai.</p>
           </div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
@@ -322,6 +351,7 @@ export function AkreditasiTable() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -334,16 +364,49 @@ export function AkreditasiTable() {
 
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>Program Studi</Label>
-              <Select value={form.prodiId} onValueChange={(v) => setForm((f) => ({ ...f, prodiId: v ?? "" }))}>
-                <SelectTrigger><SelectValue placeholder="Pilih program studi..." /></SelectTrigger>
-                <SelectContent>
-                  {prodiList.map((p) => (
-                    <SelectItem key={p.id} value={String(p.id)}>{p.nama}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Label>Kategori Akreditasi</Label>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant={form.kategori === "prodi" ? "default" : "outline"}
+                  onClick={() => setForm((f) => ({ ...f, kategori: "prodi" }))}
+                  className="w-full"
+                >
+                  Program Studi
+                </Button>
+                <Button
+                  type="button"
+                  variant={form.kategori === "universitas" ? "default" : "outline"}
+                  onClick={() =>
+                    setForm((f) => ({ ...f, kategori: "universitas", prodiId: "" }))
+                  }
+                  className="w-full"
+                >
+                  Universitas
+                </Button>
+              </div>
             </div>
+
+            {form.kategori === "prodi" && (
+              <div className="space-y-2">
+                <Label>Program Studi</Label>
+                <Select value={form.prodiId} onValueChange={(v) => setForm((f) => ({ ...f, prodiId: v ?? "" }))}>
+                  <SelectTrigger>
+                    <SelectValue>
+                      {form.prodiId
+                        ? prodiList.find((p) => String(p.id) === form.prodiId)?.nama ??
+                          "Pilih program studi..."
+                        : "Pilih program studi..."}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent alignItemWithTrigger={false} className="p-1">
+                    {prodiList.map((p) => (
+                      <SelectItem key={p.id} value={String(p.id)} className="pr-9">{p.nama}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label>Peringkat</Label>
@@ -396,8 +459,12 @@ export function AkreditasiTable() {
             <Button
               onClick={() => saveMutation.mutate()}
               disabled={
-                !form.prodiId || !form.peringkat || !form.noSk ||
-                !form.tanggalBerlaku || !form.fileSertifikat || saveMutation.isPending
+                (form.kategori === "prodi" && !form.prodiId) ||
+                !form.peringkat ||
+                !form.noSk ||
+                !form.tanggalBerlaku ||
+                !form.fileSertifikat ||
+                saveMutation.isPending
               }
             >
               {saveMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
@@ -413,7 +480,7 @@ export function AkreditasiTable() {
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus Data Akreditasi?</AlertDialogTitle>
             <AlertDialogDescription>
-              Akreditasi {deleteTarget?.prodiNama} ({deleteTarget?.peringkat}) akan dihapus.
+              Akreditasi {deleteTarget?.prodiId === null ? "Universitas" : deleteTarget?.prodiNama} ({deleteTarget?.peringkat}) akan dihapus.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

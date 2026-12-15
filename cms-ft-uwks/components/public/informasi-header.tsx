@@ -15,10 +15,6 @@ export default function InformasiHeader() {
       title: t("pmb"),
       breadcrumb: "PENDAFTARAN MAHASISWA BARU",
     },
-    "/informasi/konsultasi-teknik": {
-      title: t("konsultasiTeknik"),
-      breadcrumb: "LAYANAN KONSULTASI TEKNIK",
-    },
     "/informasi/lowongan-kerja": {
       title: t("lowongan"),
       breadcrumb: "LOWONGAN PEKERJAAN",

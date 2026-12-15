@@ -16,7 +16,9 @@ export async function GET(request: NextRequest) {
 
   const conditions = [isNull(akreditasi.deletedAt)];
 
-  if (prodiIdParam) {
+  if (prodiIdParam === "universitas") {
+    conditions.push(isNull(akreditasi.prodiId));
+  } else if (prodiIdParam) {
     const prodiId = parseInt(prodiIdParam, 10);
     if (!isNaN(prodiId)) conditions.push(eq(akreditasi.prodiId, prodiId));
   }
@@ -61,20 +63,31 @@ export async function POST(request: NextRequest) {
     }
 
     const { prodiId, peringkat, noSk, tanggalBerlaku, fileSertifikat } = parsed.data;
+    const normalizedProdiId = prodiId ?? null;
+    let prodiNamaLabel = "Universitas";
 
-    const [prodi] = await db
-      .select({ id: programStudi.id, nama: programStudi.nama })
-      .from(programStudi)
-      .where(eq(programStudi.id, prodiId))
-      .limit(1);
+    if (normalizedProdiId !== null) {
+      const [prodi] = await db
+        .select({ id: programStudi.id, nama: programStudi.nama })
+        .from(programStudi)
+        .where(eq(programStudi.id, normalizedProdiId))
+        .limit(1);
 
-    if (!prodi) {
-      return NextResponse.json({ error: "Program studi tidak ditemukan" }, { status: 422 });
+      if (!prodi) {
+        return NextResponse.json({ error: "Program studi tidak ditemukan" }, { status: 422 });
+      }
+      prodiNamaLabel = prodi.nama;
     }
 
     const [inserted] = await db
       .insert(akreditasi)
-      .values({ prodiId, peringkat, noSk, tanggalBerlaku: new Date(tanggalBerlaku), fileSertifikat })
+      .values({
+        prodiId: normalizedProdiId,
+        peringkat,
+        noSk,
+        tanggalBerlaku: new Date(tanggalBerlaku),
+        fileSertifikat,
+      })
       .$returningId();
 
     await logActivity({
@@ -82,7 +95,7 @@ export async function POST(request: NextRequest) {
       action: "create",
       module: "akreditasi",
       recordId: inserted.id,
-      detail: JSON.stringify({ prodi: prodi.nama, peringkat, noSk }),
+      detail: JSON.stringify({ unit: prodiNamaLabel, peringkat, noSk }),
     });
 
     const [newRecord] = await db

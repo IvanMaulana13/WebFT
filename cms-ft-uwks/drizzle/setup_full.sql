@@ -207,6 +207,7 @@ CREATE TABLE IF NOT EXISTS `program_studi` (
   `id` INT AUTO_INCREMENT NOT NULL,
   `nama` VARCHAR(255) NOT NULL,
   `kode` VARCHAR(20) NOT NULL,
+  `logo_url` VARCHAR(500) DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -262,7 +263,7 @@ CREATE TABLE IF NOT EXISTS `jadwal_kuliah` (
 -- --------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `akreditasi` (
   `id` INT AUTO_INCREMENT NOT NULL,
-  `prodi_id` INT NOT NULL,
+  `prodi_id` INT DEFAULT NULL,
   `peringkat` VARCHAR(100) NOT NULL,
   `no_sk` VARCHAR(255) NOT NULL,
   `tanggal_berlaku` DATE NOT NULL,

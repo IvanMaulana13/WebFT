@@ -8,11 +8,11 @@ import { logActivity } from "@/lib/activity-log";
 import { sql } from "drizzle-orm";
 
 const ALLOWED_TYPES = ["video/mp4", "video/webm"];
-const MAX_SIZE_BYTES = 20 * 1024 * 1024; // 20MB
+const MAX_SIZE_BYTES = 50 * 1024 * 1024; // 50MB
 
 /**
  * POST /api/settings/upload-video
- * Upload video hero (mp4/webm, max 20MB).
+ * Upload video hero (mp4/webm, max 50MB).
  * Langsung update hero_video_url di baris site_settings yang ada.
  */
 export async function POST(request: NextRequest) {
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     // Validasi ukuran file
     if (file.size > MAX_SIZE_BYTES) {
       return NextResponse.json(
-        { error: "Ukuran file video melebihi 20MB." },
+        { error: "Ukuran file video melebihi 50MB." },
         { status: 400 }
       );
     }

@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { DokumenMutuPage } from "@/components/public/dokumen-mutu-page";
 
-export const metadata: Metadata = {
-  title: "Evaluasi Pembelajaran",
-  description: "Evaluasi Pembelajaran Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
-};
+export const revalidate = 60;
 
-export default function EvaluasiPembelajaranPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("penjaminanMutuPages");
+  return {
+    title: t("evaluasi-pembelajaran"),
+    description: `${t("evaluasi-pembelajaran")} Fakultas Teknik Universitas Wijaya Kusuma Surabaya`,
+  };
+}
+
+export default async function EvaluasiPembelajaranPage() {
+  const t = await getTranslations("penjaminanMutuPages");
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div className="space-y-3">
-        <h2 className="text-2xl font-bold text-[#002347] font-sans uppercase">
-          EVALUASI PEMBELAJARAN
-        </h2>
-        <div className="h-1 w-20 bg-[#E5B80B] rounded-full" />
-      </div>
-      <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-      </p>
-    </div>
+    <DokumenMutuPage
+      slug="evaluasi-pembelajaran"
+      title={t("evaluasi-pembelajaran")}
+    />
   );
 }

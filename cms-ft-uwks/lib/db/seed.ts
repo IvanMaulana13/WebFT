@@ -17,7 +17,10 @@ import {
   programStudi,
   kalenderAkademik,
   pedomanAkademik,
+  pmbInfo,
+  penjaminanMutuDokumen,
 } from "./schema";
+import { PENJAMINAN_MUTU_ITEMS } from "../constants/penjaminan-mutu";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
@@ -147,6 +150,41 @@ async function seed() {
     await db.insert(pedomanAkademik).values({ fileUrl: null, updatedBy: null });
     console.log("✅ Baris placeholder pedoman_akademik dibuat.\n");
   }
+
+  // ── 7. PMB Info (single-record) ───────────────────────────────────────
+  console.log("🎓 Seeding pmb_info...");
+
+  const existingPmbInfo = await db.select().from(pmbInfo).limit(1);
+  if (existingPmbInfo.length > 0) {
+    console.log(`✅ Baris pmb_info sudah ada. Skip.\n`);
+  } else {
+    await db.insert(pmbInfo).values({
+      linkPendaftaran: "https://daftar.uwks.ac.id",
+      updatedBy: null,
+    });
+    console.log("✅ Baris awal pmb_info dibuat.\n");
+  }
+
+  // ── 8. Penjaminan Mutu Dokumen (6 baris) ─────────────────────────────
+  console.log("🛡️  Seeding penjaminan_mutu_dokumen...");
+  for (const item of PENJAMINAN_MUTU_ITEMS) {
+    const [exists] = await db
+      .select({ id: penjaminanMutuDokumen.id })
+      .from(penjaminanMutuDokumen)
+      .where(eq(penjaminanMutuDokumen.slug, item.slug))
+      .limit(1);
+
+    if (!exists) {
+      await db.insert(penjaminanMutuDokumen).values({
+        slug: item.slug,
+        narasi: item.defaultNarasi,
+        fileUrl: null,
+        keteranganBerkas: null,
+      });
+      console.log(`  ➕ ${item.slug} ditambahkan.`);
+    }
+  }
+  console.log();
 
   console.log("🎉 Seeding selesai!");
   process.exit(0);

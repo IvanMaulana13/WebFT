@@ -271,7 +271,7 @@ export default function KonselingClient({
                     {t("ruangKonseling")}
                   </h4>
                   <p className="text-sm sm:text-base font-bold text-[#002347] mt-0.5">
-                    {layanan?.lokasi || "Ruang Konseling & Kemahasiswaan Gd. Dekanat Lt. 1"}
+                    {layanan?.lokasi || "Ruang Konseling & Kemahasiswaan Gd. Dekanat Lt. 2"}
                   </p>
                 </div>
               </div>

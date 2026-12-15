@@ -294,7 +294,7 @@ export async function fetchPublicAkreditasi() {
   return fetchPublicData<
     Array<{
       id: number;
-      prodiId: number;
+      prodiId: number | null;
       prodiNama: string | null;
       peringkat: string;
       noSk: string;

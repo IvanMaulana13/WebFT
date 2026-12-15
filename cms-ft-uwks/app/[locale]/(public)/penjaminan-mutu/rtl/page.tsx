@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { DokumenMutuPage } from "@/components/public/dokumen-mutu-page";
 
-export const metadata: Metadata = {
-  title: "Rencana Tindak Lanjut",
-  description: "Rencana Tindak Lanjut Fakultas Teknik Universitas Wijaya Kusuma Surabaya",
-};
+export const revalidate = 60;
 
-export default function RtlPage() {
-  return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div className="space-y-3">
-        <h2 className="text-2xl font-bold text-[#002347] font-sans uppercase">
-          RENCANA TINDAK LANJUT
-        </h2>
-        <div className="h-1 w-20 bg-[#E5B80B] rounded-full" />
-      </div>
-      <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-      </p>
-    </div>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("penjaminanMutuPages");
+  return {
+    title: t("rtl"),
+    description: `${t("rtl")} Fakultas Teknik Universitas Wijaya Kusuma Surabaya`,
+  };
+}
+
+export default async function RtlPage() {
+  const t = await getTranslations("penjaminanMutuPages");
+  return <DokumenMutuPage slug="rtl" title={t("rtl")} />;
 }

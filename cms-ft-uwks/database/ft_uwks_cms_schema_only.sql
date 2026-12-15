@@ -171,6 +171,7 @@ CREATE TABLE IF NOT EXISTS `program_studi` (
   `id` INT AUTO_INCREMENT NOT NULL,
   `nama` VARCHAR(255) NOT NULL,
   `kode` VARCHAR(20) NOT NULL,
+  `logo_url` VARCHAR(500) DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -214,7 +215,7 @@ CREATE TABLE IF NOT EXISTS `jadwal_kuliah` (
 
 CREATE TABLE IF NOT EXISTS `akreditasi` (
   `id` INT AUTO_INCREMENT NOT NULL,
-  `prodi_id` INT NOT NULL,
+  `prodi_id` INT DEFAULT NULL,
   `peringkat` VARCHAR(100) NOT NULL,
   `no_sk` VARCHAR(255) NOT NULL,
   `tanggal_berlaku` DATE NOT NULL,
@@ -288,6 +289,92 @@ CREATE TABLE IF NOT EXISTS `jadwal_konseling` (
   `tanggal` DATE NOT NULL,
   `jam` VARCHAR(50) NOT NULL,
   `status` ENUM('tersedia', 'terisi') NOT NULL DEFAULT 'tersedia',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `pmb_info` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `link_pendaftaran` TEXT NOT NULL,
+  `updated_by` INT DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_pmb_info_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `pmb_brosur` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `judul` TEXT NOT NULL,
+  `prodi_id` INT DEFAULT NULL,
+  `file_url` TEXT NOT NULL,
+  `order_index` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pmb_brosur_prodi_id_idx` (`prodi_id`),
+  CONSTRAINT `fk_pmb_brosur_prodi` FOREIGN KEY (`prodi_id`) REFERENCES `program_studi` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `fasilitas` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `nama_ruangan` TEXT NOT NULL,
+  `foto_url` TEXT NOT NULL,
+  `order_index` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `pengabdian_media` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `media_type` ENUM('foto', 'video') NOT NULL,
+  `file_url` TEXT DEFAULT NULL,
+  `video_link` TEXT DEFAULT NULL,
+  `caption` TEXT NOT NULL,
+  `tanggal_kegiatan` DATE DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `jurnal_seminar` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `jenis` ENUM('axial', 'melek_it', 'peniti_bangsa', 'seminar') NOT NULL,
+  `nama` TEXT NOT NULL,
+  `tanggal_submit` DATE NOT NULL,
+  `penanggung_jawab` TEXT DEFAULT NULL,
+  `link_url` TEXT DEFAULT NULL,
+  `deskripsi` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `penjaminan_mutu_dokumen` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `slug` ENUM('evaluasi-pembelajaran', 'spmi', 'audit-mutu', 'rtl', 'rtm', 'kepuasan-layanan') NOT NULL,
+  `narasi` TEXT NOT NULL,
+  `file_url` TEXT DEFAULT NULL,
+  `keterangan_berkas` TEXT DEFAULT NULL,
+  `updated_by` INT DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `penjaminan_mutu_dokumen_slug_unique` (`slug`),
+  CONSTRAINT `fk_penjaminan_mutu_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `prominent_alumni` (
+  `id` INT AUTO_INCREMENT NOT NULL,
+  `nama` TEXT NOT NULL,
+  `foto_url` TEXT DEFAULT NULL,
+  `tahun_lulus` INT NOT NULL,
+  `tempat_bekerja` TEXT NOT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `deleted_at` DATETIME DEFAULT NULL,

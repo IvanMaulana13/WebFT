@@ -2,12 +2,16 @@
 
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
-import { Bell, LogOut, Loader2 } from "lucide-react";
+import { Bell, LogOut, Loader2, Menu } from "lucide-react";
 import { useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-export function DashboardTopbar() {
+interface DashboardTopbarProps {
+  onMenuClick?: () => void;
+}
+
+export function DashboardTopbar({ onMenuClick }: DashboardTopbarProps) {
   const { data: session } = useSession();
   const [isPending, startTransition] = useTransition();
 
@@ -39,9 +43,18 @@ export function DashboardTopbar() {
     .toUpperCase();
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-40">
-      {/* Logo + Page Title */}
-      <div className="flex items-center gap-3">
+    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
+      {/* Hamburger + Logo + Page Title */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Buka menu navigasi"
+          className="p-2 -ml-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 lg:hidden shrink-0"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+
         <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center overflow-hidden p-0.5 shrink-0">
           <Image
             src="/logo-uwks.png"
@@ -51,11 +64,13 @@ export function DashboardTopbar() {
             className="object-contain"
           />
         </div>
-        <h2 className="text-lg font-semibold text-gray-800">Dashboard</h2>
+        <h2 className="text-base sm:text-lg font-semibold text-gray-800 truncate">
+          Dashboard
+        </h2>
       </div>
 
       {/* Right side actions */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Notifications */}
         <button className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
           <Bell className="w-5 h-5 text-gray-600" />
@@ -63,7 +78,7 @@ export function DashboardTopbar() {
         </button>
 
         {/* User Info */}
-        <div className="flex items-center gap-3 pl-3 border-l border-gray-200">
+        <div className="flex items-center gap-3 pl-2 sm:pl-3 border-l border-gray-200">
           <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
             {initials}
           </div>

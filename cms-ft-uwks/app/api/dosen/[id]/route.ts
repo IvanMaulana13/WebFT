@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { dosen, activityLogs } from "@/lib/db/schema";
 import { dosenUpdateSchema } from "@/lib/validations";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, ne, or } from "drizzle-orm";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -151,6 +151,29 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       );
     }
 
+    // Bebaskan nik/kodeDosen/nidn jika masih dipakai oleh record yang sudah soft-deleted
+    const softDeletedConflicts = await db
+      .select({ id: dosen.id, nik: dosen.nik, kodeDosen: dosen.kodeDosen, nidn: dosen.nidn })
+      .from(dosen)
+      .where(
+        and(
+          isNotNull(dosen.deletedAt),
+          ne(dosen.id, id),
+          or(eq(dosen.nik, nik), eq(dosen.kodeDosen, kodeDosen), eq(dosen.nidn, nidn))
+        )
+      );
+
+    for (const conflict of softDeletedConflicts) {
+      await db
+        .update(dosen)
+        .set({
+          nik: conflict.nik === nik ? `${conflict.nik.slice(0, 22)}-d${conflict.id}` : conflict.nik,
+          kodeDosen: conflict.kodeDosen === kodeDosen ? `${conflict.kodeDosen.slice(0, 12)}-d${conflict.id}` : conflict.kodeDosen,
+          nidn: conflict.nidn === nidn ? `${conflict.nidn.slice(0, 12)}-d${conflict.id}` : conflict.nidn,
+        })
+        .where(eq(dosen.id, conflict.id));
+    }
+
     await db
       .update(dosen)
       .set({
@@ -214,10 +237,15 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
       );
     }
 
-    // Soft delete: set deleted_at = now()
+    // Soft delete: set deleted_at = now() dan bebaskan field unik
     await db
       .update(dosen)
-      .set({ deletedAt: new Date() })
+      .set({
+        deletedAt: new Date(),
+        nik: `${existing.nik.slice(0, 22)}-d${id}`,
+        kodeDosen: `${existing.kodeDosen.slice(0, 12)}-d${id}`,
+        nidn: `${existing.nidn.slice(0, 12)}-d${id}`,
+      })
       .where(eq(dosen.id, id));
 
     // Catat activity log

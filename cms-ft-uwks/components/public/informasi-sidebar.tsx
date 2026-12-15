@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Building2, UserPlus, Headphones, Briefcase } from "lucide-react";
+import { Building2, UserPlus, Briefcase } from "lucide-react";
 import SharedSidebar, { type SharedSidebarItem } from "@/components/public/shared-sidebar";
 
 export default function InformasiSidebar() {
@@ -17,11 +17,6 @@ export default function InformasiSidebar() {
       href: "/informasi/pmb",
       label: t("pmb"),
       icon: UserPlus,
-    },
-    {
-      href: "/informasi/konsultasi-teknik",
-      label: t("konsultasiTeknik"),
-      icon: Headphones,
     },
     {
       href: "/informasi/lowongan-kerja",

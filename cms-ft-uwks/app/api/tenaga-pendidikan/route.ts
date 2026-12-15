@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { tenagaPendidikan, activityLogs } from "@/lib/db/schema";
 import { tenagaPendidikanSchema } from "@/lib/validations";
-import { and, eq, isNull, or, like, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, or, like, sql } from "drizzle-orm";
 
 // ─────────────────────────────────────────────
 // GET /api/tenaga-pendidikan
@@ -96,6 +96,25 @@ export async function POST(request: NextRequest) {
           { error: "NUPTK sudah digunakan oleh tenaga pendidikan lain" },
           { status: 400 }
         );
+      }
+
+      // Bebaskan NUPTK jika masih dipakai oleh record yang sudah soft-deleted
+      const [softDeleted] = await db
+        .select({ id: tenagaPendidikan.id })
+        .from(tenagaPendidikan)
+        .where(
+          and(
+            eq(tenagaPendidikan.nuptk, nuptk),
+            isNotNull(tenagaPendidikan.deletedAt)
+          )
+        )
+        .limit(1);
+
+      if (softDeleted) {
+        await db
+          .update(tenagaPendidikan)
+          .set({ nuptk: `${nuptk.slice(0, 12)}-d${softDeleted.id}` })
+          .where(eq(tenagaPendidikan.id, softDeleted.id));
       }
     }
 
